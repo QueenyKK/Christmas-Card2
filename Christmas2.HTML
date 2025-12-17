@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kehua Tech Holiday Poster 2026</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;700;800&family=Mountains+of+Christmas:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #1a1a1a;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+
+        /* Poster Container - 3:4 Aspect Ratio constraint */
+        .poster-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            aspect-ratio: 3/4;
+            /* NOTE FOR DEPLOYMENT: 
+               The image URL below is temporary. For production deployment on Vercel:
+               1. Save the image from the preview.
+               2. Name it 'background.jpg' and put it in your project folder.
+               3. Change the line below to: background-image: url('background.jpg');
+            */
+            background-image: url('http://googleusercontent.com/image_generation_content/10');
+            background-size: cover;
+            background-position: center;
+            border-radius: 12px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+            overflow: hidden;
+            color: white;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Gradient Overlay: Red/Green tinted to unify the design */
+        .poster-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                to bottom, 
+                rgba(20, 80, 20, 0.4) 0%,     /* Green tint top */
+                rgba(0, 0, 0, 0.1) 40%, 
+                rgba(80, 0, 0, 0.5) 80%,      /* Red tint bottom */
+                rgba(50, 0, 0, 0.9) 100%
+            );
+            z-index: 1;
+        }
+
+        /* Snowfall Animation */
+        .snowflake {
+            position: absolute;
+            top: -10px;
+            color: #fff;
+            animation: fall linear infinite;
+            z-index: 2;
+            opacity: 0.8;
+            font-size: 10px;
+        }
+
+        @keyframes fall {
+            0% { transform: translateY(-10vh) translateX(0); }
+            100% { transform: translateY(110vh) translateX(20px); }
+        }
+
+        /* Twinkling Stars Decoration */
+        .star {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            background: #fff;
+            border-radius: 50%;
+            box-shadow: 0 0 10px #fff;
+            animation: twinkle 2s infinite ease-in-out;
+            z-index: 2;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.2; transform: scale(0.8); }
+            50% { opacity: 1; transform: scale(1.5); }
+        }
+
+        /* Christmas Lights Decoration */
+        .light-string {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-around;
+            padding: 0 10px;
+            z-index: 5;
+            pointer-events: none;
+        }
+        
+        .bulb {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            margin-top: -6px;
+            position: relative;
+            animation: flash 2s infinite;
+        }
+        
+        /* Wire connecting bulbs */
+        .bulb::before {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 12px;
+            background: #333;
+        }
+
+        .bulb-red { background: #ef4444; box-shadow: 0 0 10px #ef4444; animation-delay: 0s; }
+        .bulb-green { background: #22c55e; box-shadow: 0 0 10px #22c55e; animation-delay: 0.5s; }
+        .bulb-yellow { background: #eab308; box-shadow: 0 0 10px #eab308; animation-delay: 1s; }
+        .bulb-blue { background: #3b82f6; box-shadow: 0 0 10px #3b82f6; animation-delay: 1.5s; }
+
+        @keyframes flash {
+            0%, 100% { opacity: 1; box-shadow: 0 0 20px currentColor; }
+            50% { opacity: 0.4; box-shadow: 0 0 2px currentColor; }
+        }
+
+        /* Content needs z-index to sit above overlay */
+        .content {
+            position: relative;
+            z-index: 10;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 40px;
+            text-align: center;
+        }
+
+        /* Festive Glass Panel */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            border-radius: 16px;
+            padding: 25px;
+            margin-top: 20px;
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.2);
+            position: relative;
+        }
+        
+        /* Decorative "ribbon" on the glass panel */
+        .glass-panel::before {
+            content: '';
+            position: absolute;
+            top: -2px; left: 50%; transform: translateX(-50%);
+            width: 40px; height: 4px;
+            background: #ef4444; /* Red ribbon */
+            border-radius: 4px;
+        }
+
+        .holiday-font {
+            font-family: 'Mountains of Christmas', cursive;
+        }
+
+        .glow-text {
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.8), 0 0 20px rgba(255, 0, 0, 0.5);
+        }
+
+        .icon-circle {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 10px auto;
+            border: 2px solid rgba(255,255,255,0.6);
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        .feature-item:hover .icon-circle {
+            background: #fff;
+            transform: translateY(-5px) scale(1.1);
+            border-color: #d97706; /* Gold */
+        }
+        
+        .feature-item:hover i {
+            color: #b91c1c; /* Holiday Red */
+        }
+    </style>
+</head>
+<body>
+
+    <div class="poster-container">
+        <div class="poster-overlay"></div>
+        
+        <!-- Decoration: String of Lights -->
+        <div class="light-string">
+            <div class="bulb bulb-red"></div>
+            <div class="bulb bulb-green"></div>
+            <div class="bulb bulb-yellow"></div>
+            <div class="bulb bulb-blue"></div>
+            <div class="bulb bulb-red"></div>
+            <div class="bulb bulb-green"></div>
+            <div class="bulb bulb-yellow"></div>
+            <div class="bulb bulb-blue"></div>
+            <div class="bulb bulb-red"></div>
+            <div class="bulb bulb-green"></div>
+        </div>
+
+        <!-- Decoration: Twinkling Stars -->
+        <div class="star" style="top: 10%; left: 15%; animation-delay: 0s;"></div>
+        <div class="star" style="top: 20%; left: 85%; animation-delay: 1s;"></div>
+        <div class="star" style="top: 5%; left: 50%; animation-delay: 0.5s;"></div>
+        <div class="star" style="top: 15%; left: 70%; animation-delay: 1.5s;"></div>
+        <div class="star" style="top: 25%; left: 10%; animation-delay: 2s;"></div>
+
+        <!-- Snowfall Elements -->
+        <div class="snowflake" style="left: 10%; animation-duration: 5s; animation-delay: 0s;">❄</div>
+        <div class="snowflake" style="left: 20%; animation-duration: 7s; animation-delay: 1s;">❅</div>
+        <div class="snowflake" style="left: 45%; animation-duration: 4s; animation-delay: 2s;">❄</div>
+        <div class="snowflake" style="left: 60%; animation-duration: 6s; animation-delay: 0.5s;">❅</div>
+        <div class="snowflake" style="left: 80%; animation-duration: 5s; animation-delay: 3s;">❄</div>
+        
+        <div class="content">
+            <!-- Header -->
+            <header>
+                <div class="inline-flex items-center justify-center gap-2 mb-2 bg-black/30 px-4 py-1 rounded-full backdrop-blur-sm mt-4">
+                    <div class="font-extrabold text-2xl tracking-tighter">
+                        <span class="text-white">KEHUA</span><span class="text-red-500">TECH</span>      
+                    </div>
+                </div>
+                
+                <h1 class="text-5xl md:text-6xl font-bold mb-2 glow-text holiday-font text-white mt-4">Merry Christmas</h1>
+                <p class="text-lg tracking-widest uppercase text-white font-bold drop-shadow-md bg-red-600/80 inline-block px-4 py-1 rounded">& Fruitful New Year 2026</p>
+            </header>
+
+            <!-- Middle Message -->
+            <div class="flex-grow flex flex-col justify-center py-8">
+                <div class="glass-panel transform transition hover:scale-105 duration-500">
+                    <h2 class="text-2xl font-bold mb-2 text-white drop-shadow-md flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-gift text-yellow-400"></i> Thank You
+                    </h2>
+                    <p class="text-sm md:text-base leading-relaxed text-white font-medium shadow-black drop-shadow-md">
+                        Your support in 2025 has been the greatest gift. 
+                        We look forward to a season of abundance and shared success in 2026. Partner with Kehua Tech to innovate and build a green future together.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Bottom Section -->
+            <div class="mt-auto">
+                <p class="text-lg font-bold mb-6 drop-shadow-md text-white holiday-font text-2xl">Growing Together in 2026</p>
+                
+                <!-- Business Pillars with Fruitful/Holiday Icons mixed in -->
+                <div class="grid grid-cols-3 gap-4 mb-8">
+                    <a href="https://www.kehua.com/critical-power.html" target="_blank" class="feature-item cursor-pointer group block transition-transform hover:-translate-y-1">
+                        <div class="icon-circle">
+                            <i class="fa-solid fa-bolt text-2xl text-yellow-300"></i>
+                        </div>
+                        <p class="text-xs font-bold uppercase tracking-wide drop-shadow-md text-white">Critical Power</p>
+                    </a>
+                    
+                    <a href="https://www.kehua.com/data-center.html" target="_blank" class="feature-item cursor-pointer group block transition-transform hover:-translate-y-1">
+                        <div class="icon-circle">
+                            <i class="fa-solid fa-server text-2xl text-blue-200"></i>
+                        </div>
+                        <p class="text-xs font-bold uppercase tracking-wide drop-shadow-md text-white">Data Center</p>
+                    </a>
+                    
+                    <a href="https://digitalenergy.kehua.com/" target="_blank" class="feature-item cursor-pointer group block transition-transform hover:-translate-y-1">
+                        <div class="icon-circle">
+                            <i class="fa-solid fa-tree text-2xl text-green-300"></i>
+                        </div>
+                        <p class="text-xs font-bold uppercase tracking-wide drop-shadow-md text-white">Renewables</p>
+                    </a>
+                </div>
+
+                <!-- Footer -->
+                <footer class="border-t border-white/30 pt-4 flex flex-col justify-center items-center text-center px-4">
+                     <!-- Snowman Icon Centered -->
+                     <div class="text-3xl text-white animate-bounce mb-2">
+                        <i class="fa-solid fa-snowman text-white drop-shadow-md"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs text-gray-200 font-medium">Reliable · Flexible · Responsible</p>
+                        <a href="https://www.kehua.com" target="_blank" class="text-sm font-bold mt-1 tracking-wider text-white hover:text-yellow-300 transition-colors underline decoration-white/30 underline-offset-4 block">www.kehua.com</a>
+                    </div>
+                </footer>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
